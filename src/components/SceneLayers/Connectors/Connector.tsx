@@ -26,7 +26,6 @@ export const Connector = ({ connector: _connector, isSelected }: Props) => {
   const { css, pxSize } = useIsoProjection({
     ...connector.path.rectangle
   });
-
   const drawOffset = useMemo(() => {
     return {
       x: UNPROJECTED_TILE_SIZE / 2,
@@ -92,9 +91,6 @@ export const Connector = ({ connector: _connector, isSelected }: Props) => {
     <Box style={css}>
       <Svg
         style={{
-          // TODO: The original x coordinates of each tile seems to be calculated wrongly.
-          // They are mirrored along the x-axis.  The hack below fixes this, but we should
-          // try to fix this issue at the root of the problem (might have further implications).
           transform: 'scale(-1, 1)'
         }}
         viewboxSize={pxSize}
@@ -117,6 +113,22 @@ export const Connector = ({ connector: _connector, isSelected }: Props) => {
           strokeLinejoin="round"
           strokeDasharray={strokeDashArray}
           fill="none"
+        />
+        {/* Flow overlay — animated dashes scrolling along the connector to
+            convey traffic direction. The keyframe is declared globally in
+            GlobalStyles.tsx so we just attach the animation via inline style. */}
+        <polyline
+          points={pathString}
+          stroke={theme.palette.common.white}
+          strokeWidth={Math.max(2, connectorWidthPx * 0.45)}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeDasharray="6 14"
+          fill="none"
+          style={{
+            animation: 'ispwatch-connector-flow 1.4s linear infinite',
+            opacity: 0.85
+          }}
         />
 
         {anchorPositions.map((anchor) => {

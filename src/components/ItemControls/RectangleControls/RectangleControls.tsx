@@ -4,6 +4,7 @@ import { useRectangle } from 'src/hooks/useRectangle';
 import { ColorSelector } from 'src/components/ColorSelector/ColorSelector';
 import { useUiStateStore } from 'src/stores/uiStateStore';
 import { useScene } from 'src/hooks/useScene';
+import { useIsoflowSlots } from 'src/contexts/IsoflowSlotsContext';
 import { ControlsContainer } from '../components/ControlsContainer';
 import { Section } from '../components/Section';
 import { DeleteButton } from '../components/DeleteButton';
@@ -18,6 +19,7 @@ export const RectangleControls = ({ id }: Props) => {
   });
   const rectangle = useRectangle(id);
   const { updateRectangle, deleteRectangle } = useScene();
+  const { rectangleControlsSlot } = useIsoflowSlots();
 
   return (
     <ControlsContainer>
@@ -29,6 +31,11 @@ export const RectangleControls = ({ id }: Props) => {
           activeColor={rectangle.color}
         />
       </Section>
+      {rectangleControlsSlot && (
+        <Section title="Ambiente">
+          {rectangleControlsSlot(rectangle.id)}
+        </Section>
+      )}
       <Section>
         <Box>
           <DeleteButton

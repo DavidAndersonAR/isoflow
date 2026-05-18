@@ -8,7 +8,6 @@ import { useScene } from 'src/hooks/useScene';
 import { ControlsContainer } from '../components/ControlsContainer';
 import { Section } from '../components/Section';
 import { DeleteButton } from '../components/DeleteButton';
-
 interface Props {
   id: string;
 }
@@ -63,7 +62,7 @@ export const ConnectorControls = ({ id }: Props) => {
           }}
         >
           {Object.values(connectorStyleOptions).map((style) => {
-            return <MenuItem value={style}>{style}</MenuItem>;
+            return <MenuItem key={style} value={style}>{style}</MenuItem>;
           })}
         </Select>
       </Section>

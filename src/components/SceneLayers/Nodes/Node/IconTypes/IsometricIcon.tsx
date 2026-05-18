@@ -29,8 +29,9 @@ export const IsometricIcon = ({ url, onImageLoaded }: Props) => {
       sx={{
         position: 'absolute',
         width: PROJECTED_TILE_SIZE.width * 0.8,
-        top: -size.height,
-        left: -size.width / 2,
+        top: 0,
+        left: 0,
+        transform: 'translate(-50%, -100%)',
         pointerEvents: 'none'
       }}
     />

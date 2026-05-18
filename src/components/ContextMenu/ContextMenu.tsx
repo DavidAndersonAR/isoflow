@@ -30,8 +30,8 @@ export const ContextMenu = ({
       }}
       onClose={onClose}
     >
-      {menuItems.map((item) => {
-        return <MenuItem onClick={item.onClick}>{item.label}</MenuItem>;
+      {menuItems.map((item, i) => {
+        return <MenuItem key={`ctx-menu-${i}`} onClick={item.onClick}>{item.label}</MenuItem>;
       })}
     </Menu>
   );
